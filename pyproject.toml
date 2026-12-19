@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "grafana-lite-mcp"
+version = "0.1.0"
+description = "Fast, read-only Grafana MCP server and direct CLI with SSO cookie and Service Account token auth"
+readme = "README.md"
+requires-python = ">=3.13"
+keywords = ["grafana", "mcp", "observability", "prometheus", "loki", "tempo", "cli"]
+dependencies = [
+  "httpx>=0.28,<0.29",
+  "mcp>=1.12,<2",
+  "playwright>=1.54,<2",
+  "python-dotenv>=1.2,<2",
+]
+
+[project.urls]
+Homepage = "https://github.com/zyeap-JNPR/grafana-lite-mcp"
+Repository = "https://github.com/zyeap-JNPR/grafana-lite-mcp"
+Issues = "https://github.com/zyeap-JNPR/grafana-lite-mcp/issues"
+
+[project.scripts]
+grafana-lite-mcp = "grafana_lite_mcp.cli:main"
+
+[dependency-groups]
+dev = [
+  "mypy>=1.17,<2",
+  "pytest>=8.4,<9",
+  "pytest-asyncio>=1.1,<2",
+  "respx>=0.22,<1",
+  "ruff>=0.12,<1",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/grafana_lite_mcp"]
+artifacts = ["src/grafana_lite_mcp/py.typed"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+files = ["src"]

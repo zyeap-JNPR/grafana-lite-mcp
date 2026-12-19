@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+*.py[cod]
+.DS_Store
+storage-state.json
+*storage-state*.json*
+*.login.lock
+*.write.lock
+browser-profile/
+screenshots/
+.env
+.env.*
+!.env.example
